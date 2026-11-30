@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>برای مادر ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,sans-serif;
+  background:linear-gradient(135deg,#fff1f5,#ffe1eb,#fff8f0);
+  color:#713d50;
+  overflow-x:hidden;
+}
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px 20px;
+  position:relative;
+}
+.content{
+  max-width:700px;
+  z-index:2;
+}
+.heart{
+  font-size:90px;
+  animation:pulse 1.5s infinite;
+  filter:drop-shadow(0 10px 20px #f7a4c4);
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+h1{
+  font-size:clamp(30px,7vw,55px);
+  color:#d94f83;
+  margin:20px 0;
+}
+.subtitle{
+  font-size:18px;
+  line-height:2;
+}
+button{
+  background:#e85b91;
+  border:none;
+  padding:15px 28px;
+  border-radius:50px;
+  color:white;
+  font-size:16px;
+  margin-top:25px;
+  cursor:pointer;
+  box-shadow:0 10px 25px #e85b9140;
+  transition:.3s;
+}
+button:hover{transform:translateY(-3px)}
+#letter{
+  display:none;
+  margin-top:25px;
+  background:#ffffffa8;
+  border:1px solid #ffffff;
+  padding:25px;
+  border-radius:25px;
+  text-align:right;
+  line-height:2.5;
+  font-size:17px;
+  animation:fade .8s;
+  box-shadow:0 10px 40px #d94f8315;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.floating{
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  z-index:1;
+}
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh) rotate(30deg);
+    opacity:0;
+  }
+}
+.footer{
+  padding:30px;
+  text-align:center;
+  color:#b56b87;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="content">
+
+<div class="heart">❤️</div>
+
+<h1>برای مادر...</h1>
+
+<p class="subtitle">
+برای کسی که شاید هیچ‌وقت نتونم
+<br>
+تمام محبتش رو جبران کنم.
+</p>
+
+<button onclick="openLetter()">
+یک نامه برای تو 💌
+</button>
+
+<div id="letter">
+مامان عزیزم...
+
+<br><br>
+
+شاید همیشه نگم، شاید گاهی فراموش کنم
+بهت بگم چقدر دوستت دارم،
+اما تو یکی از قشنگ‌ترین اتفاق‌های زندگی منی.
+
+<br><br>
+
+ممنون که وقتی خسته بودم کنارم بودی،
+وقتی اشتباه کردم بازم دوستم داشتی
+و وقتی دنیا سخت شد،
+خونه با حضور تو هنوز امن بود.
+
+<br><br>
+
+هیچ هدیه‌ای، هیچ جمله‌ای
+و هیچ روزی نمی‌تونه اندازه‌ی محبتت باشه.
+
+<br><br>
+
+امیدوارم همیشه بخندی،
+همیشه سلامت باشی
+و هیچ‌وقت دلت غمگین نشه.
+
+<br><br>
+
+<big>دوستت دارم، بیشتر از چیزی که بتونم بگم. ❤️</big>
+
+<br><br>
+
+<strong>روز مادر مبارک 🌷</strong>
+</div>
+
+</div>
+</section>
+
+<div class="footer">
+ساخته شده با عشق، برای مادران ❤️
+</div>
+
+<script>
+function openLetter(){
+  const letter=document.getElementById('letter');
+  letter.style.display='block';
+  document.querySelector('button').innerText='❤️ دوستت دارم';
+
+  letter.scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+function createHeart(){
+  const h=document.createElement('div');
+  h.className='floating';
+  h.innerHTML=['❤️','🌸','💗','💕','🌷'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(16+Math.random()*25)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html>
